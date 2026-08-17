@@ -1,0 +1,9 @@
+build/
+build-*/
+*.exe
+*.o
+*.obj
+*.a
+simulation_results.csv
+.claude/
+.DS_Store
