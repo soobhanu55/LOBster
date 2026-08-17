@@ -2,6 +2,22 @@
 
 A price-time-priority limit order book, a simplified inventory-aware market maker, and an execution simulator that drives synthetic order flow against them, written in C++20. Python and pandas were deliberately left out of the core: the point of this project is to demonstrate the language, tooling, and performance discipline that a Python-only quant portfolio doesn't cover.
 
+## Demo
+
+A Streamlit dashboard visualizes the output of a real `lob_demo.exe` run — mid price vs. market-maker quotes, inventory over time, realized vs. mark-to-market P&L, and the latency benchmark table. Every number is loaded straight from `simulation_results.csv`, written by the C++ binary itself; nothing here is mocked for the UI.
+
+![Dashboard walkthrough](docs/demo_ui.gif)
+
+```bash
+./build/lob_demo.exe          # writes simulation_results.csv
+pip install -r requirements-dashboard.txt
+streamlit run app.py           # launches the dashboard at localhost:8501
+```
+
+A terminal-only recording of the real build — tests, demo run, and benchmarks — is also available for reference:
+
+![Terminal recording of tests, demo, and benchmarks running end to end](docs/demo.gif)
+
 ## What's actually here
 
 - **Order book** (`include/lob/order_book.hpp`, `src/order_book.cpp`): price-time-priority matching for limit and market orders, O(1) cancel via an order-id index, integer tick pricing (not floating point — see below), best bid/ask, spread, mid-price, microprice, depth, volume imbalance, and VWAP.
