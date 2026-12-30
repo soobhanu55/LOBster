@@ -1,5 +1,7 @@
 # Limit Order Book & Market-Making Simulator
 
+[![Tests](https://github.com/soobhanu55/LOBster/actions/workflows/tests.yml/badge.svg)](https://github.com/soobhanu55/LOBster/actions/workflows/tests.yml)
+
 A price-time-priority limit order book, a simplified inventory-aware market maker, and an execution simulator that drives synthetic order flow against them, written in C++20. Python and pandas were deliberately left out of the core: the point of this project is to demonstrate the language, tooling, and performance discipline that a Python-only quant portfolio doesn't cover.
 
 ## Demo
